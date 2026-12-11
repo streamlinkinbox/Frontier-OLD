@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+.DS_Store
+*.log
+test-results/
+playwright-report/
+research/
+image-search/
+*.tsbuildinfo

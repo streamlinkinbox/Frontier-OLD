@@ -1,0 +1,36 @@
+{
+  "name": "form-field-scorpion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "node scripts/verify-browser.mjs",
+    "validate:glb": "node scripts/validate-glb.mjs",
+    "test:targets": "node scripts/verify-target-controller.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.2.8",
+    "@fontsource/manrope": "^5.2.8",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "@sparticuz/chromium": "^153.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "tsx": "^4.19.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.0"
+  }
+}
