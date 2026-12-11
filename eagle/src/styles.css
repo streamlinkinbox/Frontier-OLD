@@ -1,0 +1,68 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #10161d; color: #dfe6ec; }
+button { font: inherit; cursor: pointer; }
+.app { display: flex; flex-direction: column; height: 100vh; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; background: #0c1117; border-bottom: 1px solid #1d2833; }
+.brand { display: flex; gap: 9px; align-items: center; font-size: 15px; letter-spacing: .3px; }
+.brand em { font-style: normal; color: #d9ab55; font-weight: 600; }
+.topbar nav { display: flex; gap: 8px; }
+.ghost { display: flex; gap: 6px; align-items: center; background: none; border: 1px solid #26333f; color: #b9c6d2; padding: 6px 11px; border-radius: 6px; font-size: 12px; }
+.ghost:hover { border-color: #3a4c5c; color: #fff; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; padding: 12px; flex: 1; min-height: 0; }
+.stage { position: relative; border-radius: 10px; overflow: hidden; background: #0d1420; border: 1px solid #1d2833; }
+.canvas-holder, .canvas-holder canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; background: #0d1420cc; font-size: 13px; color: #9fb2c4; z-index: 4; }
+.overlay.error h3 { color: #e7b1a0; }
+.stage-tools { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
+.icon { display: grid; place-content: center; width: 32px; height: 32px; border-radius: 7px; background: #0f1722d9; border: 1px solid #2a3946; color: #c7d3de; }
+.icon[aria-pressed="true"] { color: #ffd98a; border-color: #7a5c2c; }
+.icon:disabled { opacity: .4; }
+.view-menu { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; z-index: 3; }
+.view { background: #0f1722d9; border: 1px solid #2a3946; color: #c7d3de; padding: 7px 11px; border-radius: 7px; font-size: 12px; text-transform: capitalize; }
+.zoom { display: flex; gap: 4px; }
+.zoom .icon { width: 28px; height: 30px; }
+.hud { position: absolute; left: 12px; bottom: 10px; display: flex; gap: 14px; font-size: 11px; color: #aebccb; background: #0f172299; padding: 6px 10px; border-radius: 6px; z-index: 3; }
+.panel { display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #0c1117; border: 1px solid #1d2833; border-radius: 10px; overflow-y: auto; }
+.panel h2 { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: #8fa2b4; font-weight: 600; }
+.clips { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.clip { display: grid; grid-template-columns: auto 1fr auto; gap: 9px; align-items: center; text-align: left; padding: 9px 10px; border-radius: 8px; background: #101823; border: 1px solid #22303c; color: #cfd9e2; }
+.clip.active { border-color: #7a5c2c; background: #1a1a10; box-shadow: 0 0 0 1px #7a5c2c55; }
+.clip strong { display: block; font-size: 12.5px; }
+.clip small { font-size: 10px; color: #8fa2b4; }
+.clip kbd, .export em { font-style: normal; font-size: 9px; border: 1px solid #2c3b48; border-radius: 4px; padding: 2px 5px; color: #8fa2b4; }
+.detail { font-size: 11.5px; line-height: 1.55; color: #a9b8c6; border-left: 2px solid #7a5c2c; padding-left: 10px; }
+.controls { display: flex; flex-direction: column; gap: 9px; }
+.row { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+.row label { width: 52px; color: #9fb2c4; }
+.row input[type="range"] { flex: 1; accent-color: #d9ab55; }
+.row output { font-size: 11px; width: 40px; text-align: right; }
+.row.toggle input { accent-color: #d9ab55; }
+.timeline { display: flex; align-items: center; gap: 8px; }
+.timeline input { flex: 1; accent-color: #d9ab55; }
+.timeline .play { color: #ffd98a; border-color: #7a5c2c; }
+.time { font-size: 10.5px; color: #8fa2b4; min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
+.export { display: flex; align-items: center; gap: 9px; padding: 11px 13px; border-radius: 8px; border: 1px solid #7a5c2c; background: #221c0d; color: #ffd98a; font-size: 13px; }
+.export em { margin-left: auto; }
+.export:disabled { opacity: .5; }
+.caveat { display: flex; gap: 7px; font-size: 10.5px; line-height: 1.55; color: #8496a7; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #18222d; border: 1px solid #2c3b48; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; z-index: 20; display: flex; gap: 10px; align-items: center; }
+.toast button { background: none; border: 0; color: #8fa2b4; }
+.modal { position: fixed; inset: 0; background: #060a0eb8; display: grid; place-items: center; z-index: 30; padding: 20px; }
+.modal > div { max-width: 640px; max-height: 84vh; overflow-y: auto; background: #0d141d; border: 1px solid #26333f; border-radius: 12px; padding: 20px 22px; }
+.modal header { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: #8fa2b4; margin-bottom: 12px; }
+.modal header button { margin-left: auto; background: none; border: 0; color: #8fa2b4; }
+.modal h3 { font-size: 17px; margin-bottom: 12px; }
+.modal ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.modal li a { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; background: #111a24; border: 1px solid #22303c; border-radius: 8px; text-decoration: none; color: inherit; }
+.modal li a:hover { border-color: #7a5c2c; }
+.modal strong { font-size: 13px; color: #e6d9bd; }
+.modal em { font-size: 11px; color: #8fa2b4; font-style: normal; }
+.modal span { font-size: 11.5px; color: #a9b8c6; line-height: 1.5; }
+.footnote { margin-top: 14px; font-size: 11px; color: #8496a7; line-height: 1.6; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52vh auto; }
+  .panel { overflow: visible; }
+}

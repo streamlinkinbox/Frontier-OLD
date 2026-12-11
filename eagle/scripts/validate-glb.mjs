@@ -1,0 +1,20 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import validator from 'gltf-validator';
+
+const filename = process.argv[2] || 'exports/golden-eagle-animated.glb';
+const buffer = await fs.readFile(filename);
+assert.equal(buffer.readUInt32LE(0), 0x46546c67, 'Binary glTF magic');
+assert.equal(buffer.readUInt32LE(4), 2, 'glTF version 2');
+assert.equal(buffer.readUInt32LE(8), buffer.length, 'Complete binary length');
+const gltf = JSON.parse(buffer.subarray(20, 20 + buffer.readUInt32LE(12)).toString());
+assert.deepEqual(gltf.animations.map(a => a.name), ['Idle', 'Walk_in_place', 'Flap', 'Glide', 'Take_off', 'Landing', 'Screech', 'Head_turn', 'Walk_root_motion']);
+assert.ok(gltf.images.length >= 2, 'Embedded feather barb normal/roughness maps');
+assert.ok(gltf.images.every(image => image.bufferView !== undefined && image.mimeType === 'image/png'));
+const report = await validator.validateBytes(new Uint8Array(buffer), { uri: filename, maxIssues: 1000 });
+await fs.mkdir('research', { recursive: true });
+await fs.writeFile('research/gltf-validation.json', JSON.stringify(report, null, 2));
+console.log(JSON.stringify({ file: filename, bytes: buffer.length, meshParts: gltf.meshes.length, nodes: gltf.nodes.length, materials: gltf.materials.length, embeddedTextures: gltf.images.length, clips: gltf.animations.map(a => ({ name: a.name, duration: +a.channels[0].sampler.duration?.toFixed?.(3) ?? 0, channels: a.channels.length })), errors: report.issues.numErrors, warnings: report.issues.numWarnings, info: report.issues.numInfos }, null, 2));
+if (report.issues.numErrors || report.issues.numWarnings) console.log(report.issues.messages.filter(m => m.severity <= 1).slice(0, 30));
+assert.equal(report.issues.numErrors, 0, 'glTF validation errors');
+assert.equal(report.issues.numWarnings, 0, 'glTF validation warnings');
